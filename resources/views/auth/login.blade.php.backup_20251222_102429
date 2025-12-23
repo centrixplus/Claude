@@ -1,0 +1,127 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+@php
+ $centrix=DB::connection('mysql2')->table('centrix_settings')->where('id','1')->first();
+
+    $date1_ts = strtotime(date('Y-m-d'));
+    $date2_ts = strtotime($centrix->expiry_date);
+    $diff = $date2_ts - $date1_ts;
+    $days=round($diff / 86400);
+@endphp
+<meta charset="utf-8" />
+<title>Login - Centrixplus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta content="Centrixplus - Callcenter CRM System" name="description" />
+<meta content="Centrixplus" name="author" />
+<link rel="shortcut icon" href="{{asset('/assets')}}/images/favicon.ico">
+<link href="{{asset('/assets')}}/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+<link href="{{asset('/assets')}}/css/icons.min.css" rel="stylesheet" type="text/css" />
+<link href="{{asset('/assets')}}/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+<style type="text/css">
+    .bgimg{
+        height: 100vh; width: 70%; background: -webkit-image-set(url('{{asset('/assets')}}/images/orange_loginbg.jpg') 1x, url('{{asset('/assets')}}/images/orange_loginbg.jpg') 2x) center center / cover no-repeat; position: fixed;text-align: left !important;
+    }
+    @media (max-width:600px)  { 
+        .bgimg{ 
+            width: 100%; 
+        } 
+        .col-xl-4{ 
+            background: #fff; 
+            margin-top: 100px;
+        } 
+
+    }
+    
+</style>
+</head>
+
+<body class="auth-body-bg">
+
+<div>
+<div class="container-fluid p-0">
+<div class="row g-0">
+<div class="col-xl-8">
+    <div class="bgimg">
+    </div>
+</div>
+<div class="col-xl-4">
+<div class="auth-full-page-content p-md-5 p-4">
+<div class="w-100">
+<div class="d-flex flex-column mt-4 p-4">
+<div class="mb-1 mt-4">
+<a href="#" class="d-block auth-logo">
+<img src="{{asset('/assets')}}/images/logo-light2.png" alt="" height="38" class="auth-logo-dark">
+<img src="{{asset('/assets')}}/images/logo-light2.png" alt="" height="38" class="auth-logo-light">
+</a>
+</div>
+@if($centrix->expiry_date > date('Y-m-d'))
+<div class="my-auto">
+<div>
+<h5 class="text-primary">Welcome To Centrixplus !</h5>
+<p class="text-muted">Sign in to continue to Centrix.</p>
+@if($centrix->show_date <= date('Y-m-d'))
+<h6 class="text-danger">CRM License Expiry Date is {{date('d M,Y',strtotime($centrix->expiry_date))}}</h6>
+<p class="text-danger">{{$days}} Days are Remaining</p>
+@endif
+</div>
+<div class="mt-4">
+<form method="POST" action="{{ url('/login') }}">
+{{ csrf_field() }}
+    <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" class="form-control" name="email" value="{{ old('email') }}" placeholder="Enter Username">
+         @if ($errors->has('email'))
+            <span class="text-danger">
+                <strong>{{ $errors->first('email') }}</strong>
+            </span>
+        @endif
+    </div>
+
+    <div class="mb-3">
+        <label for="username" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" name="password" placeholder="Enter Password">
+         @if ($errors->has('password'))
+            <span class="text-danger">
+                <strong>{{ $errors->first('password') }}</strong>
+            </span>
+        @endif
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="remember-check" name="remember">
+        <label class="form-check-label" for="remember-check">
+            Remember me
+        </label>
+    </div>
+    <div class="mt-3 d-grid">
+        <button class="btn btn-primary waves-effect waves-light" type="submit">Log In</button>
+    </div>
+</form>
+</div>
+</div>
+@else
+
+</div>
+</div>
+<center><h3>Your CRM License has  Expired</h3><br>
+        <h4>For Renew Your Licensce Contact Administrator</h4>
+</center>
+@endif
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script src="{{asset('/assets')}}/libs/jquery/jquery.min.js"></script>
+<script src="{{asset('/assets')}}/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="{{asset('/assets')}}/libs/metismenu/metisMenu.min.js"></script>
+<script src="{{asset('/assets')}}/libs/simplebar/simplebar.min.js"></script>
+<script src="{{asset('/assets')}}/libs/node-waves/waves.min.js"></script>
+<script src="{{asset('/assets')}}/js/app.js"></script>
+
+</body>
+</html>

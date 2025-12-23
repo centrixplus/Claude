@@ -1,0 +1,16 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\VicidialUser;
+
+class Demo1Controller extends Controller
+{
+    public function index(){
+        $users = VicidialUser::select('user', 'full_name')
+                            ->orderBy('user', 'asc')
+                            ->get();
+        return view('demo1.index', compact('users'));
+    }
+}
